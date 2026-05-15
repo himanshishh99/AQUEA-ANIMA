@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AEQUA ANIMA : Find Your Centre</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;450;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <canvas id="petals" aria-hidden="true"></canvas>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+  <div id="progress-bar"></div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <button class="mp-play" id="mpPlay" onclick="toggleMusic()" title="Play / Pause">
+      <svg id="mpIconPlay" viewBox="0 0 24 24" width="14" height="14"><polygon points="5,3 19,12 5,21" fill="currentColor"/></svg>
+      <svg id="mpIconPause" viewBox="0 0 24 24" width="14" height="14" style="display:none"><rect x="5" y="3" width="4" height="18" fill="currentColor"/><rect x="15" y="3" width="4" height="18" fill="currentColor"/></svg>
+    </button>
+    <div class="mp-info">
+      <div class="mp-title">Nature Ambience</div>
+      <div class="mp-sub">AEQUA ANIMA · Ambient</div>
+    </div>
+    <div class="mp-waveform" id="mpWaveform" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="mp-right">
+      <div class="mp-progress" id="mpProgress" onclick="seekAudio(event)">
+        <div class="mp-prog-fill" id="mpFill"></div>
+        <div class="mp-prog-thumb" id="mpThumb"></div>
+      </div>
+      <div class="mp-vol-row">
+        <span class="mp-vol-icon">♪</span>
+        <input type="range" class="mp-vol" id="mpVol" min="0" max="1" step="0.01" value="0.45" oninput="setVol(this.value)"/>
+        <span class="mp-time" id="mpTime">0:00</span>
+      </div>
+    </div>
+    <audio id="ambientAudio" loop preload="auto">
+      <source src="ambient.mp3" type="audio/mpeg"/>
+    </audio>
+  </div>
+
+
+  <!--  Navig -->
+  <nav id="nav">
+    <div class="nav-left">
+      <a href="#breathe"   class="nav-link">Breathe</a>
+      <a href="#garden"    class="nav-link">Garden</a>
+    </div>
+    <div class="nav-logo-wrap">
+      <div class="logo-glyph">⊕</div>
+      <div class="logo-name">AEQUA ANIMA</div>
+      <div class="logo-sub">Centre · Breathe · Return</div>
+    </div>
+    <div class="nav-right">
+      <a href="#practices"  class="nav-link">Practices</a>
+      <a href="#sanctuary"  class="nav-link">Sanctuary</a>
+    </div>
+  </nav>
+
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="atm-rings" aria-hidden="true">
+      <div class="atm-ring r1"></div>
+      <div class="atm-ring r2"></div>
+      <div class="atm-ring r3"></div>
+      <div class="atm-ring r4"></div>
+    </div>
+
+    <div class="hero-inner">
+      <p class="hero-eyebrow reveal-fade" style="--d:.05s">♎ &nbsp; AEQUA ANIMA &nbsp; ♎</p>
+      <h1 class="hero-title">
+        <span class="ht reveal-up" style="--d:.1s">You are already</span>
+        <span class="ht accent reveal-up" style="--d:.25s">whole.</span>
+        <span class="ht reveal-up" style="--d:.4s">Come back to yourself.</span>
+      </h1>
+
+      <!-- HERO ORB -->
+      <div class="orb-stage">
+        <div class="orb-glow"></div>
+        <div class="orb" id="orb" onclick="if(!breathRunning)startBreath()">
+          <div class="orb-inner"></div>
+          <div class="orb-text" id="orbText">breathe</div>
+        </div>
+        <svg class="orb-mandala" viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="var(--sage-lt)" stroke-width=".5" opacity=".4"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="var(--gold)" stroke-width=".4" opacity=".3"/>
+          <g>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(30,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(60,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(90,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(120,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(150,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(180,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(210,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(240,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(270,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(300,100,100)"/>
+            <ellipse cx="100" cy="14" rx="4" ry="12" fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".4" transform="rotate(330,100,100)"/>
+          </g>
+          <circle cx="100" cy="100" r="8" fill="none" stroke="var(--gold)" stroke-width=".8" opacity=".5"/>
+          <circle cx="100" cy="100" r="2.5" fill="var(--gold)" opacity=".6"/>
+        </svg>
+      </div>
+
+      <p class="hero-sub reveal-fade" style="--d:.6s">A sanctuary of stillness. Guided practices for balance, breath, and the quiet return to yourself.</p>
+      <div class="hero-cta-row reveal-fade" style="--d:.75s">
+        <button class="btn-ghost" onclick="smoothTo('#breathe')">Begin Breathing</button>
+        <span class="cta-sep">◆</span>
+        <button class="btn-ghost" onclick="smoothTo('#garden')">Enter the Garden</button>
+      </div>
+    </div>
+
+    <div class="scroll-hint reveal-fade" style="--d:.9s">
+      <div class="sh-line"></div><span>Scroll gently</span><div class="sh-line"></div>
+    </div>
+  </section>
+
+
+  <!-- MANDALA DIVIDER  -->
+  <div class="sym-divider">
+    <div class="sd-rule"></div>
+    <svg class="sd-svg rotate-slow" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="70" fill="none" stroke="var(--gold)" stroke-width=".5" opacity=".3"/>
+      <circle cx="80" cy="80" r="45" fill="none" stroke="var(--sage)" stroke-width=".4" opacity=".35"/>
+      <circle cx="80" cy="80" r="22" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".5"/>
+      <circle cx="80" cy="80" r="7"  fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".65"/>
+      <circle cx="80" cy="80" r="2"  fill="var(--gold)" opacity=".8"/>
+      <line x1="80" y1="71" x2="80" y2="89" stroke="var(--gold)" stroke-width=".5" opacity=".5"/>
+      <line x1="71" y1="80" x2="89" y2="80" stroke="var(--gold)" stroke-width=".5" opacity=".5"/>
+      <line x1="74" y1="74" x2="86" y2="86" stroke="var(--gold)" stroke-width=".5" opacity=".45"/>
+      <line x1="86" y1="74" x2="74" y2="86" stroke="var(--gold)" stroke-width=".5" opacity=".45"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(0,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(45,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(90,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(135,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(180,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(225,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(270,80,80)"/>
+      <ellipse cx="80" cy="12" rx="3" ry="9" fill="none" stroke="var(--gold)" stroke-width=".6" opacity=".38" transform="rotate(315,80,80)"/>
+    </svg>
+    <div class="sd-rule"></div>
+  </div>
+
+
+  <!-- BREATH SECTION  -->
+  <section id="breathe" class="breathe-section">
+    <div class="section-header">
+      <div class="sh-rule"></div>
+      <div class="sh-text">
+        <p class="eyebrow">I · The Practice</p>
+        <h2 class="section-title">Guided<br><em>Breath</em></h2>
+      </div>
+      <div class="sh-rule"></div>
+    </div>
+
+    <div class="breathe-inner">
+      <div class="pattern-row">
+        <button class="pattern-btn active" data-inhale="4" data-hold="4" data-exhale="4" data-holde="4">
+          <span class="pb-name">Box</span><span class="pb-ratio">4·4·4·4</span><span class="pb-label">Balance</span>
+        </button>
+        <button class="pattern-btn" data-inhale="4" data-hold="7" data-exhale="8" data-holde="0">
+          <span class="pb-name">4-7-8</span><span class="pb-ratio">4·7·8</span><span class="pb-label">Calm</span>
+        </button>
+        <button class="pattern-btn" data-inhale="5" data-hold="0" data-exhale="5" data-holde="0">
+          <span class="pb-name">Equal</span><span class="pb-ratio">5·5</span><span class="pb-label">Rest</span>
+        </button>
+        <button class="pattern-btn" data-inhale="6" data-hold="0" data-exhale="6" data-holde="0">
+          <span class="pb-name">Coherent</span><span class="pb-ratio">6·6</span><span class="pb-label">Flow</span>
+        </button>
+      </div>
+
+      <div class="breath-stage">
+        <div class="breath-outer-ring"></div>
+        <div class="breath-mid-ring"></div>
+        <svg class="breath-track-svg" viewBox="0 0 220 220" aria-hidden="true">
+          <circle cx="110" cy="110" r="100" fill="none" stroke="rgba(184,152,90,.1)" stroke-width="2"/>
+          <circle id="breathTrack" cx="110" cy="110" r="100" fill="none"
+            stroke="var(--gold)" stroke-width="2" stroke-linecap="round"
+            stroke-dasharray="628" stroke-dashoffset="628"
+            transform="rotate(-90,110,110)"/>
+        </svg>
+        <div class="breath-circle" id="breathCircle">
+          <div class="bc-phase" id="bcPhase">inhale</div>
+          <div class="bc-count" id="bcCount">4</div>
+          <div class="bc-sub"   id="bcSub">seconds</div>
+        </div>
+      </div>
+
+      <div class="breath-controls">
+        <button class="btn-breath-ctrl" id="breathStart" onclick="startBreath()">Begin</button>
+        <span class="bc-sep">·</span>
+        <span class="cycle-count" id="cycleCount">0 cycles</span>
+        <span class="bc-sep">·</span>
+        <button class="btn-breath-ctrl" id="breathStop" onclick="stopBreath()" style="opacity:.4;pointer-events:none">Rest</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!--  DIVIDER -->
+  <div class="sym-divider alt">
+    <div class="sd-rule"></div>
+    <svg class="sd-svg rotate-slow-rev" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="70" fill="none" stroke="var(--sage)" stroke-width=".5" opacity=".3"/>
+      <circle cx="80" cy="80" r="45" fill="none" stroke="var(--gold)" stroke-width=".4" opacity=".32"/>
+      <circle cx="80" cy="80" r="22" fill="none" stroke="var(--sage)" stroke-width=".6" opacity=".48"/>
+      <circle cx="80" cy="80" r="7"  fill="none" stroke="var(--gold)" stroke-width=".7" opacity=".6"/>
+      <circle cx="80" cy="80" r="2"  fill="var(--sage-lt)" opacity=".8"/>
+    </svg>
+    <div class="sd-rule"></div>
+  </div>
+
+
+  <!-- BUBBLE GARDEN  -->
+  <section id="garden" class="garden-section">
+    <div class="section-header">
+      <div class="sh-rule"></div>
+      <div class="sh-text">
+        <p class="eyebrow">II · The Garden</p>
+        <h2 class="section-title">Release what<br><em>no longer serves.</em></h2>
+      </div>
+      <div class="sh-rule"></div>
+    </div>
+
+    <p class="garden-intro">Each bubble holds something you've been carrying. Touch it. Let it go. Watch it dissolve back into the air that always held you.</p>
+
+    <div class="thought-row">
+      <button class="thought-chip" data-thought="anxiety"     onclick="attachThought(this)">Anxiety</button>
+      <button class="thought-chip" data-thought="overthinking" onclick="attachThought(this)">Overthinking</button>
+      <button class="thought-chip" data-thought="doubt"       onclick="attachThought(this)">Doubt</button>
+      <button class="thought-chip" data-thought="worry"       onclick="attachThought(this)">Worry</button>
+      <button class="thought-chip" data-thought="tension"     onclick="attachThought(this)">Tension</button>
+      <button class="thought-chip" data-thought="fear"        onclick="attachThought(this)">Fear</button>
+      <button class="thought-chip" data-thought="sadness"     onclick="attachThought(this)">Sadness</button>
+      <button class="thought-chip" data-thought="pressure"    onclick="attachThought(this)">Pressure</button>
+    </div>
+
+    <div class="garden-canvas-wrap">
+      <canvas id="bubbleCanvas" aria-label="Bubble garden — click bubbles to release them"></canvas>
+      <div class="garden-hint" id="gardenHint">Click anywhere to grow a bubble &nbsp;·&nbsp; Click a bubble to release it</div>
+      <div class="pop-count-wrap">
+        <span class="pop-num" id="popNum">0</span>
+        <span class="pop-lbl">released</span>
+      </div>
+    </div>
+
+    <div class="pop-affirmation" id="popAff">
+      <div class="pa-rule-row"><div class="pa-rule"></div><div class="pa-dot">◆</div><div class="pa-rule"></div></div>
+      <p class="pa-text" id="paText"></p>
+    </div>
+
+    <div class="garden-controls">
+      <button class="btn-ghost small" onclick="clearBubbles()">Clear all</button>
+      <span class="gc-sep">◆</span>
+      <button class="btn-ghost small" onclick="spawnBurst()">Fill the garden</button>
+    </div>
+  </section>
+
+
+  <!-- Ddivider -->
+  <div class="sym-divider">
+    <div class="sd-rule"></div>
+    <svg class="sd-svg rotate-slow" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="70" fill="none" stroke="var(--lavender)" stroke-width=".5" opacity=".38"/>
+      <circle cx="80" cy="80" r="45" fill="none" stroke="var(--gold)"     stroke-width=".4" opacity=".28"/>
+      <circle cx="80" cy="80" r="22" fill="none" stroke="var(--lavender)" stroke-width=".6" opacity=".48"/>
+      <circle cx="80" cy="80" r="7"  fill="none" stroke="var(--gold)"     stroke-width=".7" opacity=".6"/>
+      <circle cx="80" cy="80" r="2"  fill="var(--gold)" opacity=".7"/>
+    </svg>
+    <div class="sd-rule"></div>
+  </div>
+
+
+  <!-- PRACTICES -->
+  <section id="practices" class="practices-section">
+    <div class="section-header">
+      <div class="sh-rule"></div>
+      <div class="sh-text">
+        <p class="eyebrow">III · The Path</p>
+        <h2 class="section-title">Three Pillars<br><em>of Stillness</em></h2>
+      </div>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar reveal">
+        <div class="pillar-number">I</div>
+        <div class="pillar-glyph">◯</div>
+        <h3 class="pillar-name">Breath</h3>
+        <p class="pillar-tagline">The first teacher</p>
+        <p class="pillar-body">Every breath is a complete cycle. In learning to breathe with intention, we discover the body already knows the way home.</p>
+        <div class="pillar-sep">· · ·</div>
+        <div class="pillar-sessions">
+          <span class="ps-tag">Box Breathing</span>
+          <span class="ps-tag">4-7-8 Method</span>
+          <span class="ps-tag">Coherent Flow</span>
+        </div>
+        <button class="btn-pillar" onclick="smoothTo('#breathe')">Begin practice ↓</button>
+      </div>
+      <div class="pillar center reveal">
+        <div class="pillar-number">II</div>
+        <div class="pillar-glyph large">⊕</div>
+        <h3 class="pillar-name">Release</h3>
+        <p class="pillar-tagline">The garden of letting go</p>
+        <p class="pillar-body">The nervous system needs somewhere to put what the mind has been holding. Give anxiety a form — then watch it dissolve back into nothing.</p>
+        <div class="pillar-sep">· · ·</div>
+        <div class="pillar-sessions">
+          <span class="ps-tag">Bubble Garden</span>
+          <span class="ps-tag">Somatic Release</span>
+          <span class="ps-tag">Thought Labelling</span>
+        </div>
+        <button class="btn-pillar featured" onclick="smoothTo('#garden')">Enter the Garden ↓</button>
+        <div class="pillar-badge">New</div>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-number">III</div>
+        <div class="pillar-glyph">△</div>
+        <h3 class="pillar-name">Return</h3>
+        <p class="pillar-tagline">The act of gentleness</p>
+        <p class="pillar-body">When the mind wanders — and it will — the practice is simply to notice, and return. Return is the kindest word in any language of the self.</p>
+        <div class="pillar-sep">· · ·</div>
+        <div class="pillar-sessions">
+          <span class="ps-tag">Loving-Kindness</span>
+          <span class="ps-tag">Grounding</span>
+          <span class="ps-tag">Self-Compassion</span>
+        </div>
+        <button class="btn-pillar" onclick="smoothTo('#sanctuary')">Learn more ↓</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- MIRROR PHILOSOPHY -->
+  <section class="mirror-section">
+    <div class="mirror-inner">
+      <div class="mirror-side left reveal">
+        <div class="ms-num">01</div>
+        <h3 class="ms-title">The mind<br><em>is not</em><br>the enemy.</h3>
+        <p class="ms-body">Suffering does not come from having thoughts. It comes from believing we must resolve them all before we can rest. The mind is not a problem to be solved. It is weather to be witnessed.</p>
+        <div class="ms-quote">"You cannot stop the waves, but you can learn to surf."<span class="ms-attr">— Jon Kabat-Zinn</span></div>
+      </div>
+      <div class="mirror-axis">
+        <div class="ma-line"></div>
+        <div class="ma-glyph">♎</div>
+        <div class="ma-line"></div>
+      </div>
+      <div class="mirror-side right reveal">
+        <div class="ms-num">02</div>
+        <h3 class="ms-title">Balance<br><em>is not</em><br>stillness.</h3>
+        <p class="ms-body">Balance is a continuous, gentle adjustment — not a fixed state. The tightrope walker does not stand still. She sways, compensates, and sways again. So do we.</p>
+        <div class="ms-quote">"The present moment always will have been."<span class="ms-attr">— Eckhart Tolle</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!--  MOOD  -->
+  <section id="sanctuary" class="sanctuary-section">
+    <div class="section-header">
+      <div class="sh-rule"></div>
+      <div class="sh-text">
+        <p class="eyebrow">IV · The Sanctuary</p>
+        <h2 class="section-title">How do you<br><em>arrive today?</em></h2>
+      </div>
+      <div class="sh-rule"></div>
+    </div>
+    <div class="checkin-inner">
+      <p class="checkin-sub">There are no wrong answers. Choose what feels closest to the truth of this moment.</p>
+      <div class="mood-grid">
+        <div class="mood-tile" data-mood="tender"    onclick="selectMood(this)"><div class="mt-glyph">◌</div><div class="mt-name">Tender</div><div class="mt-sub">Open &amp; sensitive</div></div>
+        <div class="mood-tile" data-mood="heavy"     onclick="selectMood(this)"><div class="mt-glyph">◉</div><div class="mt-name">Heavy</div><div class="mt-sub">Carrying a weight</div></div>
+        <div class="mood-tile" data-mood="scattered" onclick="selectMood(this)"><div class="mt-glyph">⊹</div><div class="mt-name">Scattered</div><div class="mt-sub">Many directions</div></div>
+        <div class="mood-tile" data-mood="quiet"     onclick="selectMood(this)"><div class="mt-glyph">○</div><div class="mt-name">Quiet</div><div class="mt-sub">Settled &amp; inward</div></div>
+        <div class="mood-tile" data-mood="hopeful"   onclick="selectMood(this)"><div class="mt-glyph">◎</div><div class="mt-name">Hopeful</div><div class="mt-sub">Leaning toward light</div></div>
+      </div>
+      <div class="mood-response" id="moodResponse" style="opacity:0;pointer-events:none">
+        <div class="mr-rule-row"><div class="mr-rule"></div><div class="mr-glyph">◆</div><div class="mr-rule"></div></div>
+        <p class="mr-suggestion" id="mrSuggestion"></p>
+        <button class="btn-ghost small" onclick="smoothTo('#garden')">Visit the garden →</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- STAT BAND  -->
+  <div class="stat-band">
+    <div class="stat-item reveal"><div class="stat-num" data-target="8">0</div><div class="stat-label">Breath patterns</div></div>
+    <div class="stat-sep">◆</div>
+    <div class="stat-item reveal"><div class="stat-num" data-target="21">0</div><div class="stat-label">Days to a new habit</div></div>
+    <div class="stat-sep">◆</div>
+    <div class="stat-item reveal"><div class="stat-num" data-target="5">0</div><div class="stat-label">Minutes to shift your state</div></div>
+    <div class="stat-sep">◆</div>
+    <div class="stat-item reveal"><div class="stat-num" data-target="1">0</div><div class="stat-label">Breath at a time</div></div>
+  </div>
+
+
+  <!-- AFFIRMATION  -->
+  <section class="affirmation-section">
+    <div class="aff-bg-glyph" aria-hidden="true">⊕</div>
+    <div class="aff-inner reveal">
+      <div class="aff-ornament">✦ · ◆ · ✦</div>
+      <h2 class="aff-title">Right now,<br>in this breath,<br><em>you are enough.</em></h2>
+      <div class="aff-rule-row"><div class="aff-rule"></div><div class="aff-sym">♎</div><div class="aff-rule"></div></div>
+      <p class="aff-body">Nothing needs to be solved. Nothing needs to be different. The ground beneath you holds. The air around you is here. You arrived in this moment and that, in itself, is a kind of grace.</p>
+      <button class="btn-gentle" onclick="smoothTo('#breathe')">Begin with breath</button>
+    </div>
+  </section>
+
+
+  <!-- FOOTER  -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-col">
+        <div class="fc-title">Practices</div>
+        <a href="#">Breath Work</a>
+        <a href="#">Bubble Garden</a>
+        <a href="#">Body Scan</a>
+        <a href="#">Loving-Kindness</a>
+      </div>
+      <div class="footer-centre">
+        <div class="fc-glyph">⊕</div>
+        <div class="fc-name">AEQUA ANIMA</div>
+        <div class="fc-tagline">Centre · Breathe · Return</div>
+        <div class="fc-rule">◆</div>
+        <p class="fc-note">A sanctuary for the tender mind.</p>
+      </div>
+      <div class="footer-col right">
+        <div class="fc-title">Sanctuary</div>
+        <a href="#">Mood Check-In</a>
+        <a href="#">Philosophy</a>
+        <a href="#">Ambient Music</a>
+        <a href="#">About</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AEQUA ANIMA</span>
+      <span class="fb-sep">♎</span>
+      <span>All breath returned with care.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
